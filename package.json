@@ -7,7 +7,7 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "perf": "lhci autorun",
-    "deploy": "npm run build && wrangler pages deploy dist --project-name kyledonald"
+    "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",

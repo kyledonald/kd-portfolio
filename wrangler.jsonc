@@ -1,0 +1,11 @@
+{
+  // Static site only: Cloudflare serves dist/ from the edge, no Worker code runs.
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "kyledonald",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
