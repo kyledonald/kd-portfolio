@@ -38,9 +38,10 @@ const links = LINKS.filter((l) => l.href);
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary" />
   </head>
-  <body class="mx-auto flex min-h-svh max-w-[40rem] flex-col px-6 sm:px-8">
+  <body class="flex min-h-svh flex-col">
     <a href="#main" class="label sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-6 focus:z-10 focus:bg-paper focus:px-2 focus:py-1 focus:text-ink">skip to content</a>
-    <header class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pt-10 pb-14 sm:pt-14 sm:pb-16">
+    <header class="glass sticky top-0 z-20">
+      <div class="mx-auto flex max-w-[40rem] flex-wrap items-center justify-between gap-x-6 gap-y-1 px-6 py-4 sm:px-8 sm:py-5">
       <a href="/" class="text-[1.05rem] italic" aria-current={path === "/" ? "page" : undefined}>{SITE.name}</a>
       <nav aria-label="Main" class="flex items-center gap-x-4 sm:gap-x-5">
         <ul class="flex gap-x-4 sm:gap-x-5">
@@ -59,11 +60,12 @@ const links = LINKS.filter((l) => l.href);
         </ul>
         <button id="theme" type="button" class="label -m-2 p-2 text-base leading-none hover:text-ink" aria-label="Toggle dark mode">◐</button>
       </nav>
+      </div>
     </header>
-    <main id="main" class="flex-1">
+    <main id="main" class="mx-auto w-full max-w-[40rem] flex-1 px-6 pt-8 sm:px-8 sm:pt-12">
       <slot />
     </main>
-    <footer class="label mt-24 flex flex-wrap justify-between gap-3 border-t border-rule py-8">
+    <footer class="label mx-auto mt-24 flex w-full max-w-[40rem] flex-wrap justify-between gap-3 border-t border-rule px-6 py-8 sm:px-8">
       <span>{SITE.location}</span>
       <span class="flex gap-x-4">
         {links.map((l) => <a href={l.href!} class="hover:text-ink">{l.label.toLowerCase()}</a>)}
@@ -73,8 +75,11 @@ const links = LINKS.filter((l) => l.href);
       document.getElementById("theme").addEventListener("click", () => {
         const root = document.documentElement;
         const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-        root.dataset.theme = dark ? "light" : "dark";
-        try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+        const flip = () => {
+          root.dataset.theme = dark ? "light" : "dark";
+          try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+        };
+        document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches ? document.startViewTransition(flip) : flip();
       });
     </script>
   </body>

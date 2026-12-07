@@ -3,7 +3,7 @@ interface Props { title: string; href?: string; }
 const { title, href } = Astro.props;
 ---
 
-<section class="mt-16">
+<section class="reveal mt-16">
   <div class="mb-3 flex items-baseline justify-between">
     <h2 class="label">{title}</h2>
     {href && <a href={href} class="label hover:text-ink">all →</a>}

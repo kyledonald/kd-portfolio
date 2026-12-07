@@ -114,3 +114,48 @@ details > summary { list-style: none; cursor: pointer; }
 details > summary::-webkit-details-marker { display: none; }
 details > summary .chev { transition: transform 150ms; }
 details[open] > summary .chev { transform: rotate(45deg); }
+
+/* ---------- Motion: smooth, glassy, all off for prefers-reduced-motion ---------- */
+:root { --ease: cubic-bezier(0.2, 0.8, 0.2, 1); interpolate-size: allow-keywords; }
+
+/* Frosted header. Starts clear, frosts as you scroll (static frost where scroll timelines aren't supported). */
+.glass {
+  view-transition-name: header;
+  background: color-mix(in srgb, var(--paper) 72%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
+  backdrop-filter: blur(14px) saturate(1.6);
+  border-bottom: 1px solid color-mix(in srgb, var(--rule) 70%, transparent);
+}
+@supports (animation-timeline: scroll()) {
+  .glass { animation: frost linear both; animation-timeline: scroll(); animation-range: 0 96px; }
+  @keyframes frost {
+    from { background-color: transparent; border-bottom-color: transparent; -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* Page-to-page crossfade with a slight lift (native cross-document view transitions). */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: 160ms var(--ease) both vt-out; }
+  ::view-transition-new(root) { animation: 420ms var(--ease) both vt-in; }
+  @keyframes vt-out { to { opacity: 0; } }
+  @keyframes vt-in { from { opacity: 0; transform: translateY(8px); filter: blur(3px); } }
+
+  /* Scroll reveal: content eases up out of a soft blur as it enters the viewport. */
+  @supports (animation-timeline: view()) {
+    .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    @keyframes reveal { from { opacity: 0; transform: translateY(18px); filter: blur(5px); } }
+  }
+
+  /* Dropdowns glide open. */
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    opacity: 0;
+    transition: block-size 420ms var(--ease), opacity 320ms var(--ease), content-visibility 420ms allow-discrete;
+  }
+  details[open]::details-content { block-size: auto; opacity: 1; }
+  details > summary .chev { transition: transform 320ms var(--ease); }
+}
