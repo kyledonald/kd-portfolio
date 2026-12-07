@@ -24,23 +24,34 @@
 }
 
 :root {
-  --paper: #f4f0e6;
-  --ink: #1b1a17;
-  --muted: #625d53;
-  --rule: #d8d1c1;
+  --paper: #f2eee5;
+  --ink: #2b2925;
+  --muted: #645f55;
+  --rule: #d9d2c3;
   --accent: #8f3a1c;
   --underline: color-mix(in srgb, var(--muted) 75%, transparent);
-  color-scheme: light dark;
+  color-scheme: light;
 }
+/* Soft warm grey, not black. Follows the OS unless the toggle picked one. */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #141311;
-    --ink: #ece7db;
-    --muted: #a39d91;
-    --rule: #2e2b26;
-    --accent: #e0946b;
+  :root:not([data-theme="light"]) {
+    --paper: #23211e;
+    --ink: #e5dfd3;
+    --muted: #a9a297;
+    --rule: #3a3732;
+    --accent: #e3a27d;
+    color-scheme: dark;
   }
 }
+:root[data-theme="dark"] {
+  --paper: #23211e;
+  --ink: #e5dfd3;
+  --muted: #a9a297;
+  --rule: #3a3732;
+  --accent: #e3a27d;
+  color-scheme: dark;
+}
+html { transition: background-color 200ms, color 200ms; }
 
 @theme inline {
   --font-serif: "Newsreader Variable", "Iowan Old Style", Georgia, serif;

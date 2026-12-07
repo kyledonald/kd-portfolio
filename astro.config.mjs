@@ -7,5 +7,6 @@ export default defineConfig({
   site: "https://kyledonald.com",
   integrations: [mdx(), sitemap()],
   build: { inlineStylesheets: "always" },
+  redirects: { "/about": "/", "/contact": "/", "/writing": "/blog" },
   vite: { plugins: [tailwindcss()] },
 });

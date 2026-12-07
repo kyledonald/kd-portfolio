@@ -4,8 +4,8 @@ Personal site. Lowkey, cream/ink, no CV energy.
 
 ## Stack
 - Astro + TypeScript (strict) + Tailwind v4 (via `@tailwindcss/vite`)
-- Content: Markdown/MDX collections in `src/content/` (projects, writing, credentials)
-- Zero client JS by default. React islands only if truly unavoidable.
+- Content: Markdown/MDX collections in `src/content/` (projects, blog, credentials)
+- Only client JS: the tiny inline theme toggle. No frameworks. React islands only if truly unavoidable.
 - Disclosure/dropdowns: native `<details>`. Images: `astro:assets`.
 - Fonts self-hosted via Fontsource (Newsreader, IBM Plex Mono).
 - Site-wide links/identity live in `src/site.ts`.

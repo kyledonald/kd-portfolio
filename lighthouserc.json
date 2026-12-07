@@ -3,7 +3,7 @@
     "collect": {
       "staticDistDir": "./dist",
       "numberOfRuns": 3,
-      "url": ["/", "/projects/", "/writing/", "/about/", "/contact/"]
+      "url": ["/", "/projects/", "/blog/"]
     },
     "assert": {
       "assertions": {

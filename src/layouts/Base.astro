@@ -20,16 +20,18 @@ const links = LINKS.filter((l) => l.href);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
+    </script>
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href={newsreader} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={newsreaderItalic} as="font" type="font/woff2" crossorigin />
-    <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#f4f0e6" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f2eee5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#23211e" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
@@ -38,10 +40,10 @@ const links = LINKS.filter((l) => l.href);
   </head>
   <body class="mx-auto flex min-h-svh max-w-[40rem] flex-col px-6 sm:px-8">
     <a href="#main" class="label sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-6 focus:z-10 focus:bg-paper focus:px-2 focus:py-1 focus:text-ink">skip to content</a>
-    <header class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 pt-10 pb-14 sm:pt-14 sm:pb-16">
+    <header class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pt-10 pb-14 sm:pt-14 sm:pb-16">
       <a href="/" class="text-[1.05rem] italic" aria-current={path === "/" ? "page" : undefined}>{SITE.name}</a>
-      <nav aria-label="Main">
-        <ul class="flex flex-wrap gap-x-4 sm:gap-x-5">
+      <nav aria-label="Main" class="flex items-center gap-x-4 sm:gap-x-5">
+        <ul class="flex gap-x-4 sm:gap-x-5">
           {NAV.map((n) => {
             const active = path.startsWith(n.href);
             return (
@@ -55,17 +57,25 @@ const links = LINKS.filter((l) => l.href);
             );
           })}
         </ul>
+        <button id="theme" type="button" class="label -m-2 p-2 text-base leading-none hover:text-ink" aria-label="Toggle dark mode">◐</button>
       </nav>
     </header>
     <main id="main" class="flex-1">
       <slot />
     </main>
     <footer class="label mt-24 flex flex-wrap justify-between gap-3 border-t border-rule py-8">
-      <span>{SITE.location} · 54.71°N 5.81°W</span>
+      <span>{SITE.location}</span>
       <span class="flex gap-x-4">
         {links.map((l) => <a href={l.href!} class="hover:text-ink">{l.label.toLowerCase()}</a>)}
-        <a href="/rss.xml" class="hover:text-ink">rss</a>
       </span>
     </footer>
+    <script is:inline>
+      document.getElementById("theme").addEventListener("click", () => {
+        const root = document.documentElement;
+        const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+        root.dataset.theme = dark ? "light" : "dark";
+        try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+      });
+    </script>
   </body>
 </html>

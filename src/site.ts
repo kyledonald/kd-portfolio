@@ -16,7 +16,5 @@ export const LINKS: { label: string; href: string | null }[] = [
 
 export const NAV = [
   { label: "projects", href: "/projects/" },
-  { label: "writing", href: "/writing/" },
-  { label: "about", href: "/about/" },
-  { label: "contact", href: "/contact/" },
+  { label: "blog", href: "/blog/" },
 ];

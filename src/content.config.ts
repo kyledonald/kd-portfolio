@@ -21,8 +21,8 @@ const projects = defineCollection({
     .refine((d) => !d.cover || d.coverAlt, { message: "coverAlt is required when cover is set" }),
 });
 
-const writing = defineCollection({
-  loader: md("writing"),
+const blog = defineCollection({
+  loader: md("blog"),
   schema: z.object({
     title: z.string(),
     description: z.string(),
@@ -43,4 +43,4 @@ const credentials = defineCollection({
   }),
 });
 
-export const collections = { projects, writing, credentials };
+export const collections = { projects, blog, credentials };

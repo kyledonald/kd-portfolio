@@ -1,0 +1,17 @@
+---
+import Base from "../../layouts/Base.astro";
+import Row from "../../components/Row.astro";
+import { posts, fmtDate } from "../../lib";
+const all = await posts();
+---
+
+<Base title="Blog" description="Posts by Kyle Donald.">
+  <h1 class="text-3xl font-normal tracking-[-0.015em]">Blog</h1>
+  {all.length > 0 ? (
+    <ul class="mt-10">
+      {all.map((p) => <Row href={`/blog/${p.id}/`} title={p.data.title} meta={fmtDate(p.data.date)} note={p.data.description} />)}
+    </ul>
+  ) : (
+    <p class="mt-4 text-muted">Nothing here yet. Soon.</p>
+  )}
+</Base>
