@@ -1,0 +1,44 @@
+---
+import Base from "../layouts/Base.astro";
+import Row from "../components/Row.astro";
+import Section from "../components/Section.astro";
+import { posts, projects, fmtDate } from "../lib";
+import { LINKS } from "../site";
+
+const recentPosts = (await posts()).slice(0, 4);
+const recentProjects = (await projects()).slice(0, 4);
+const links = LINKS.filter((l) => l.href);
+---
+
+<Base>
+  <h1 class="text-[1.9rem] leading-[1.25] font-normal tracking-[-0.015em] text-balance sm:text-[2.25rem]">
+    Hi, I'm Kyle. I build <em>realtime data systems</em> for regulatory reporting at CME&nbsp;Group, mostly on GCP.
+  </h1>
+  <p class="mt-6 text-muted">
+    22, based in Carrickfergus on the north shore of Belfast Lough. This is where I keep projects, the odd bit of writing, and <a href="/about/" class="link text-ink">a bit more about me</a>.
+  </p>
+
+  {recentProjects.length > 0 && (
+    <Section title="projects" href="/projects/">
+      <ul>
+        {recentProjects.map((p) => (
+          <Row href={`/projects/${p.id}/`} title={p.data.title} meta={String(p.data.year)} note={p.data.summary} />
+        ))}
+      </ul>
+    </Section>
+  )}
+
+  {recentPosts.length > 0 && (
+    <Section title="writing" href="/writing/">
+      <ul>
+        {recentPosts.map((p) => <Row href={`/writing/${p.id}/`} title={p.data.title} meta={fmtDate(p.data.date)} />)}
+      </ul>
+    </Section>
+  )}
+
+  <Section title="elsewhere">
+    <ul>
+      {links.map((l) => <Row href={l.href!} title={l.label} meta={new URL(l.href!).hostname.replace("www.", "")} external />)}
+    </ul>
+  </Section>
+</Base>

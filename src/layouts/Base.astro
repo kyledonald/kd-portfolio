@@ -1,0 +1,72 @@
+---
+import "@fontsource-variable/newsreader";
+import "@fontsource-variable/newsreader/wght-italic.css";
+import "@fontsource/ibm-plex-mono/400.css";
+import "../styles/global.css";
+import newsreader from "@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url";
+import { SITE, NAV, LINKS } from "../site";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = SITE.description } = Astro.props;
+const pageTitle = title ? `${title} · ${SITE.name}` : `${SITE.name}, software engineer`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname;
+const links = LINKS.filter((l) => l.href);
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={newsreader} as="font" type="font/woff2" crossorigin />
+    <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#f4f0e6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+  </head>
+  <body class="mx-auto flex min-h-svh max-w-[40rem] flex-col px-6 sm:px-8">
+    <a href="#main" class="label sr-only focus:not-sr-only focus:absolute focus:top-3">skip to content</a>
+    <header class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 pt-10 pb-14 sm:pt-14 sm:pb-16">
+      <a href="/" class="text-[1.05rem] italic" aria-current={path === "/" ? "page" : undefined}>{SITE.name}</a>
+      <nav aria-label="Main">
+        <ul class="flex flex-wrap gap-x-4 sm:gap-x-5">
+          {NAV.map((n) => {
+            const active = path.startsWith(n.href);
+            return (
+              <li>
+                <a
+                  href={n.href}
+                  class:list={["label hover:text-ink transition-colors", active && "text-ink! underline underline-offset-4"]}
+                  aria-current={active ? "page" : undefined}
+                >{n.label}</a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    </header>
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <footer class="label mt-24 flex flex-wrap justify-between gap-3 border-t border-rule py-8">
+      <span>{SITE.location} · 54.71°N 5.81°W</span>
+      <span class="flex gap-4">
+        {links.map((l) => <a href={l.href!} class="hover:text-ink">{l.label.toLowerCase()}</a>)}
+        <a href="/rss.xml" class="hover:text-ink">rss</a>
+      </span>
+    </footer>
+  </body>
+</html>
