@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
-/* Latin-only, self-hosted. */
+/* Latin-only, self-hosted. Newsreader is preloaded + `optional` so text never reflows (CLS 0). */
 @font-face {
   font-family: "Newsreader Variable";
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
   font-weight: 200 800;
   src: url("../assets/fonts/newsreader-latin-wght-normal.woff2") format("woff2-variations");
 }
 @font-face {
   font-family: "Newsreader Variable";
   font-style: italic;
-  font-display: swap;
+  font-display: optional;
   font-weight: 200 800;
   src: url("../assets/fonts/newsreader-latin-wght-italic.woff2") format("woff2-variations");
 }

@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import newsreader from "../assets/fonts/newsreader-latin-wght-normal.woff2?url";
+import newsreaderItalic from "../assets/fonts/newsreader-latin-wght-italic.woff2?url";
 import { SITE, NAV, LINKS } from "../site";
 
 interface Props {
@@ -24,6 +25,7 @@ const links = LINKS.filter((l) => l.href);
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href={newsreader} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={newsreaderItalic} as="font" type="font/woff2" crossorigin />
     <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#f4f0e6" media="(prefers-color-scheme: light)" />
