@@ -15,14 +15,15 @@ Personal site. Lowkey, cream/ink, no CV energy.
 - `npm run perf` — Lighthouse CI against `dist/` (build first)
 - `npm run deploy` — build + `wrangler pages deploy` (project: kyledonald)
 
-## Budget (CI enforces, see lighthouserc.json)
+## Budget (checked locally with `/perf-check`, see lighthouserc.json)
 - Lighthouse 100 in all four categories on every page
 - < 100KB JavaScript per page (target: 0KB)
 
 ## Workflow
 - Never commit to `main`. Branch → commit → build → PR (`/pr-workflow`).
 - Conventional commits (`feat:`, `fix:`, `chore:`, `docs:`). Small, focused PRs.
-- Run `/perf-check` before opening any PR that touches UI.
+- Iterate with `npm run dev`. CI only runs the build; PRs auto-merge when it passes.
+- Run `/perf-check` only for layout/design/font changes, not content edits.
 
 ## Agents
 - `planner` (read-only) → `builder` (edit + bash) → `reviewer` (read-only, diff vs budget)
