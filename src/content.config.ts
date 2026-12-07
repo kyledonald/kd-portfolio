@@ -31,14 +31,16 @@ const writing = defineCollection({
   }),
 });
 
-const certs = defineCollection({
-  loader: md("certs"),
+const credentials = defineCollection({
+  loader: md("credentials"),
   schema: z.object({
     name: z.string(),
     issuer: z.string(),
-    date: z.coerce.date(),
+    year: z.number().optional(),
+    note: z.string().optional(),
     url: z.url().optional(),
+    order: z.number(), // lower = shown first
   }),
 });
 
-export const collections = { projects, writing, certs };
+export const collections = { projects, writing, credentials };

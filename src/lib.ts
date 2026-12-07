@@ -11,5 +11,5 @@ export const posts = async () =>
 export const projects = async () =>
   (await getCollection("projects", (p) => !p.data.draft)).sort((a, b) => b.data.year - a.data.year);
 
-export const certs = async () =>
-  (await getCollection("certs")).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+export const credentials = async () =>
+  (await getCollection("credentials")).sort((a, b) => a.data.order - b.data.order);
