@@ -36,7 +36,7 @@ const credentials = defineCollection({
   schema: z.object({
     name: z.string(),
     issuer: z.string(),
-    year: z.number().optional(),
+    when: z.string().optional(), // e.g. "2022–2025"
     note: z.string().optional(),
     url: z.url().optional(),
     order: z.number(), // lower = shown first
