@@ -13,16 +13,12 @@ const links = LINKS.filter((l) => l.href);
 
 <Base>
   <h1 class="text-[1.9rem] leading-[1.25] font-normal tracking-[-0.015em] text-balance sm:text-[2.25rem]">
-    Hi, I'm Kyle. <em>Software Engineer</em> at CME&nbsp;Group.
+    Hi, I'm Kyle.
   </h1>
-  <p class="mt-6 text-muted">I'm 22, from Carrickfergus in Northern Ireland. This is where I keep my projects and a bit more about me.</p>
-  <p class="mt-5 flex items-baseline gap-2.5 text-[0.95rem] leading-snug">
-    <span class="status-dot relative top-[-0.1em] inline-block size-2 shrink-0 rounded-full" aria-hidden="true"></span>
-    <span><span class="sr-only">Currently: </span>{STATUS}</span>
-  </p>
+  <p class="mt-6 text-muted">I'm 22 from a small town called Carrickfergus in Northern Ireland, and I wanted somewhere to keep my projects and a bit about me.</p>
 
   <div class="prose mt-10">
-    <p>At <a href="https://www.cmegroup.com" rel="noopener noreferrer">CME</a>, I work on the realtime market surveillance team using GCP Dataflow for high volume data streaming.</p>
+    <p>I work at <a href="https://www.cmegroup.com" rel="noopener noreferrer">CME</a> on the realtime market surveillance team using GCP Dataflow for high volume data streaming.</p>
     <p>
       I came in through their Higher Level Apprenticeship, working full-time while studying at Ulster University, and graduated with
       First Class Honours in Computing Systems.
@@ -30,7 +26,7 @@ const links = LINKS.filter((l) => l.href);
   </div>
 
   <figure class="reveal mt-8">
-    <figcaption class="label mb-3">six rotations, one company · 2022–2025</figcaption>
+    <figcaption class="label mb-3">six rotations, one company · 2022–present</figcaption>
     <ol class="text-[0.95rem]">
       {ROTATIONS.map((r, i) => {
         const last = i === ROTATIONS.length - 1;
@@ -41,7 +37,10 @@ const links = LINKS.filter((l) => l.href);
               class:list={["absolute top-[0.78em] left-0 size-2 rounded-full border", last ? "border-ink bg-ink" : "border-muted bg-paper"]}
               aria-hidden="true"
             />
-            <span class:list={[last && "italic"]}>{r.role}{last && <span class="label not-italic"> · now</span>}</span>
+            <span>
+              {r.href ? <a href={r.href} class:list={["link", last && "font-semibold"]} rel="noopener noreferrer">{r.role}</a> : r.role}
+              {last && <span class="label"> · now</span>}
+            </span>
             <span class="label sm:text-right">{r.skills}</span>
           </li>
         );
@@ -57,9 +56,17 @@ const links = LINKS.filter((l) => l.href);
 
   <details class="reveal mt-12 border-y border-rule">
     <summary class="flex items-baseline justify-between py-4">
-      <span>Qualifications &amp; recognition</span><span class="chev label text-base" aria-hidden="true">+</span>
+      <span class="flex items-center gap-2.5">Qualifications &amp; recognition<span class="status-dot relative inline-block size-1.5 rounded-full" aria-hidden="true"></span></span><span class="chev label text-base" aria-hidden="true">+</span>
     </summary>
     <ul class="pb-5">
+      <li class="grid grid-cols-[1fr_auto] gap-x-4 py-2">
+        <span class="flex items-baseline gap-2.5">
+          <span class="status-dot relative top-[-0.1em] inline-block size-2 shrink-0 rounded-full" aria-hidden="true"></span>
+          <span>{STATUS.name}</span>
+        </span>
+        <span class="label">studying</span>
+        <span class="col-span-2 pl-[1.15rem] text-[0.95rem] leading-snug text-muted">{STATUS.note}</span>
+      </li>
       {creds.map((c) => (
         <li class="grid grid-cols-[1fr_auto] gap-x-4 py-2">
           {c.data.url ? <a href={c.data.url} class="link" rel="noopener noreferrer">{c.data.name}</a> : <span>{c.data.name}</span>}
@@ -76,7 +83,7 @@ const links = LINKS.filter((l) => l.href);
         <Row href={`/projects/${p.id}/`} title={p.data.title} meta={String(p.data.year)} note={p.data.summary} />
       ))}
     </ul>
-    <p class="label border-t border-rule pt-3.5">more in progress</p>
+    <p class="label border-t border-rule pt-3.5">more to come</p>
   </Section>
 
   <Section title="blog" href={recentPosts.length ? "/blog/" : undefined}>

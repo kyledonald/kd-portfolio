@@ -1,13 +1,16 @@
 ---
 title: Cyber Threat Intelligence dashboard for SMEs
-summary: My dissertation. Real-time visibility into cyber threats on GCP, with AI to help small teams triage and act without needing their own SOC.
+summary: My dissertation. A dashboard that helps small businesses triage CVEs, data leaks and other threats, RAG-rate and prioritise them, and get AI summaries, without needing their own security team.
 year: 2025
-tags: [gcp, security, ai, dissertation]
+repoNote: source private (archived)
+tags: [dissertation, security, ai, gcp, firebase]
 ---
 
-Small and medium businesses get hit by the same threats as everyone else, but most of them don't have an internal security team or a SOC to watch for them. For my dissertation I built a Cyber Threat Intelligence dashboard on GCP that gives them real-time visibility into the threats that matter to them.
+Small and medium businesses get hit by the same threats as everyone else, but most of them don't have an internal security team or a SOC to keep up with them. For my dissertation I built a Cyber Threat Intelligence dashboard to close some of that gap.
 
-The AI integration is there to do the bit a security analyst normally would: help triage what's coming in, explain why it matters, and suggest what to actually do about it.
+It pulls threats like new CVEs and data leaks into one place, then helps a small team do what an analyst normally would: triage what's coming in, RAG-rate and prioritise it, and get an AI summary of what it means and what to do about it.
+
+It's hosted on Google Cloud with Firebase behind it. The source is private and archived, so there's no public repo.
 
 ## Where the idea came from
 

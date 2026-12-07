@@ -20,15 +20,22 @@ export const NAV = [
 ];
 
 // Apprenticeship rotations at CME, in order. Last entry = current role.
-export const ROTATIONS: { role: string; skills: string }[] = [
+export const ROTATIONS: { role: string; skills: string; href?: string }[] = [
   { role: "Desktop Support", skills: "on-site support · teamwork" },
-  { role: "Frontend, Risk Engine", skills: "vue · javascript" },
-  { role: "IT Compliance", skills: "project mgmt · security" },
-  { role: "Network Engineering", skills: "observability · slos" },
+  { role: "Frontend, Clearing Online Risk Engine", skills: "vue.js · playwright" },
+  { role: "IT Compliance", skills: "project mgmt · application security" },
+  { role: "Network Reliability Engineering", skills: "observability · metrics" },
   { role: "Cyber Threat Intelligence", skills: "threat intel · exec writing" },
   { role: "Reliability Engineering Ops", skills: "linux · disaster recovery" },
-  { role: "Market Surveillance", skills: "dataflow · streaming" },
+  {
+    role: "Market Surveillance",
+    skills: "java (beam) · bigquery (sql) · dataflow",
+    href: "https://www.cmegroup.com/market-regulation/market-surveillance.html",
+  },
 ];
 
-export const STATUS =
-  "Studying for the Google Cloud Professional Agentic Architect cert (not until after Christmas, obviously)";
+// Shown first under Qualifications with the green dot. Set to null when done.
+export const STATUS = {
+  name: "Google Cloud Professional Agentic Architect",
+  note: "Studying for it now (well, after Christmas, obviously)",
+};
