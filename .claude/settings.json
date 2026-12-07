@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run:*)", "Bash(npm install:*)", "Bash(npm ci:*)", "Bash(npx astro:*)",
+      "Bash(npx lhci:*)", "Bash(npx wrangler pages deploy:*)",
+      "Bash(git status:*)", "Bash(git diff:*)", "Bash(git log:*)", "Bash(git switch:*)",
+      "Bash(git add:*)", "Bash(git commit:*)", "Bash(git push:*)",
+      "Bash(gh pr:*)", "Bash(gh run:*)", "Bash(gh repo view:*)"
+    ],
+    "deny": [
+      "Bash(git push origin main:*)", "Bash(git push origin HEAD:main:*)",
+      "Bash(git push -f:*)", "Bash(git push --force:*)",
+      "Bash(git commit --no-verify:*)", "Read(./.env)", "Read(./.env.*)"
+    ]
+  }
+}
