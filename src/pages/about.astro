@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
-import { certs, fmtDate } from "../lib";
-const allCerts = await certs();
+import { credentials } from "../lib";
+const creds = await credentials();
 ---
 
 <Base title="About" description="A bit about Kyle Donald.">
@@ -14,22 +14,25 @@ const allCerts = await certs();
       At <a href="https://www.cmegroup.com" rel="noopener noreferrer">CME Group</a> I work on realtime data processing for regulatory systems on
       Google Cloud. That means high-volume streams, strict correctness, and figuring out what the system was actually doing at any given moment.
     </p>
+    <p>
+      I came in through CME's Higher Level Apprenticeship, working full-time while studying at Ulster University, and graduated with
+      First Class Honours in Computing Systems.
+    </p>
     <p>This site isn't a CV. It's somewhere to put projects and notes, and somewhere you can find me.</p>
   </div>
 
   <div class="mt-14 border-b border-rule">
-    <details class="group border-t border-rule">
+    <details class="group border-t border-rule" open>
       <summary class="flex items-baseline justify-between py-4">
-        <span>Certifications</span><span class="chev label text-base" aria-hidden="true">+</span>
+        <span>Qualifications &amp; recognition</span><span class="chev label text-base" aria-hidden="true">+</span>
       </summary>
       <div class="pb-5">
-        {allCerts.length === 0 && <p class="text-muted">Coming soon.</p>}
         <ul>
-          {allCerts.map((c) => (
-            <li class="grid grid-cols-[1fr_auto] gap-x-4 py-1.5">
-              {c.data.url ? <a href={c.data.url} class="link" rel="noopener">{c.data.name}</a> : <span>{c.data.name}</span>}
-              <span class="label">{fmtDate(c.data.date)}</span>
-              <span class="col-span-2 text-[0.95rem] text-muted">{c.data.issuer}</span>
+          {creds.map((c) => (
+            <li class="grid grid-cols-[1fr_auto] gap-x-4 py-2">
+              {c.data.url ? <a href={c.data.url} class="link" rel="noopener noreferrer">{c.data.name}</a> : <span>{c.data.name}</span>}
+              <span class="label tabular-nums">{c.data.year ?? ""}</span>
+              <span class="col-span-2 text-[0.95rem] leading-snug text-muted">{c.data.issuer}{c.data.note && ` · ${c.data.note}`}</span>
             </li>
           ))}
         </ul>
@@ -43,7 +46,7 @@ const allCerts = await certs();
         <p>
           Astro, TypeScript and Tailwind, with zero client-side JavaScript. Fonts are self-hosted (Newsreader and IBM Plex Mono).
           Every pull request runs a Lighthouse budget of 100 across the board. It's hosted on Cloudflare Pages.
-          <a href="https://github.com/kyledonald/kd-portfolio" rel="noopener">The source is on GitHub</a>.
+          <a href="https://github.com/kyledonald/kd-portfolio" rel="noopener noreferrer">The source is on GitHub</a>.
         </p>
       </div>
     </details>
