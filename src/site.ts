@@ -10,8 +10,8 @@ export const SITE = {
 // Set a link to null to hide it everywhere.
 export const LINKS: { label: string; href: string | null }[] = [
   { label: "GitHub", href: "https://github.com/kyledonald" },
-  { label: "LinkedIn", href: null }, // TODO: add profile URL
-  { label: "Email", href: null }, // TODO: mailto:...
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/kyle-donald1/" },
+  { label: "Email", href: null }, // hidden for now; LinkedIn is the contact route
 ];
 
 export const NAV = [
