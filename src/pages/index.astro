@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import Row from "../components/Row.astro";
 import Section from "../components/Section.astro";
 import { posts, projects, credentials, fmtDate } from "../lib";
-import { LINKS } from "../site";
+import { LINKS, ROTATIONS, STATUS } from "../site";
 
 const recentPosts = (await posts()).slice(0, 4);
 const recentProjects = (await projects()).slice(0, 4);
@@ -16,6 +16,10 @@ const links = LINKS.filter((l) => l.href);
     Hi, I'm Kyle. <em>Software Engineer</em> at CME&nbsp;Group.
   </h1>
   <p class="mt-6 text-muted">I'm 22, from Carrickfergus in Northern Ireland. This is where I keep my projects and a bit more about me.</p>
+  <p class="mt-5 flex items-baseline gap-2.5 text-[0.95rem] leading-snug">
+    <span class="status-dot relative top-[-0.1em] inline-block size-2 shrink-0 rounded-full" aria-hidden="true"></span>
+    <span><span class="sr-only">Currently: </span>{STATUS}</span>
+  </p>
 
   <div class="prose mt-10">
     <p>At <a href="https://www.cmegroup.com" rel="noopener noreferrer">CME</a>, I work on the realtime market surveillance team using GCP Dataflow for high volume data streaming.</p>
@@ -23,6 +27,29 @@ const links = LINKS.filter((l) => l.href);
       I came in through their Higher Level Apprenticeship, working full-time while studying at Ulster University, and graduated with
       First Class Honours in Computing Systems.
     </p>
+  </div>
+
+  <figure class="reveal mt-8">
+    <figcaption class="label mb-3">six rotations, one company · 2022–2025</figcaption>
+    <ol class="text-[0.95rem]">
+      {ROTATIONS.map((r, i) => {
+        const last = i === ROTATIONS.length - 1;
+        return (
+          <li class="relative grid items-baseline gap-x-4 py-1.5 pl-6 sm:grid-cols-[1fr_auto]">
+            {!last && <span class="absolute top-[1.15em] bottom-[-1.15em] left-[3.5px] w-px bg-rule" aria-hidden="true" />}
+            <span
+              class:list={["absolute top-[0.78em] left-0 size-2 rounded-full border", last ? "border-ink bg-ink" : "border-muted bg-paper"]}
+              aria-hidden="true"
+            />
+            <span class:list={[last && "italic"]}>{r.role}{last && <span class="label not-italic"> · now</span>}</span>
+            <span class="label sm:text-right">{r.skills}</span>
+          </li>
+        );
+      })}
+    </ol>
+  </figure>
+
+  <div class="prose mt-8">
     <p>
       Used to be pretty good at football, but gave it up to get humbled in no-gi BJJ and padel.
     </p>
