@@ -1,9 +1,6 @@
 ---
-import "@fontsource-variable/newsreader";
-import "@fontsource-variable/newsreader/wght-italic.css";
-import "@fontsource/ibm-plex-mono/400.css";
 import "../styles/global.css";
-import newsreader from "@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url";
+import newsreader from "../assets/fonts/newsreader-latin-wght-normal.woff2?url";
 import { SITE, NAV, LINKS } from "../site";
 
 interface Props {
@@ -38,7 +35,7 @@ const links = LINKS.filter((l) => l.href);
     <meta name="twitter:card" content="summary" />
   </head>
   <body class="mx-auto flex min-h-svh max-w-[40rem] flex-col px-6 sm:px-8">
-    <a href="#main" class="label sr-only focus:not-sr-only focus:absolute focus:top-3">skip to content</a>
+    <a href="#main" class="label sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-6 focus:z-10 focus:bg-paper focus:px-2 focus:py-1 focus:text-ink">skip to content</a>
     <header class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 pt-10 pb-14 sm:pt-14 sm:pb-16">
       <a href="/" class="text-[1.05rem] italic" aria-current={path === "/" ? "page" : undefined}>{SITE.name}</a>
       <nav aria-label="Main">
@@ -49,7 +46,7 @@ const links = LINKS.filter((l) => l.href);
               <li>
                 <a
                   href={n.href}
-                  class:list={["label hover:text-ink transition-colors", active && "text-ink! underline underline-offset-4"]}
+                  class:list={["label inline-block py-1.5 hover:text-ink transition-colors", active && "text-ink! underline underline-offset-4"]}
                   aria-current={active ? "page" : undefined}
                 >{n.label}</a>
               </li>
@@ -63,7 +60,7 @@ const links = LINKS.filter((l) => l.href);
     </main>
     <footer class="label mt-24 flex flex-wrap justify-between gap-3 border-t border-rule py-8">
       <span>{SITE.location} · 54.71°N 5.81°W</span>
-      <span class="flex gap-4">
+      <span class="flex gap-x-4">
         {links.map((l) => <a href={l.href!} class="hover:text-ink">{l.label.toLowerCase()}</a>)}
         <a href="/rss.xml" class="hover:text-ink">rss</a>
       </span>
