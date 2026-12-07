@@ -34,6 +34,18 @@ export const ROTATIONS: { role: string; skills: string; href?: string }[] = [
   },
 ];
 
+// Projects page "someday" list. Keep it high level.
+export const WISHLIST: { title: string; note: string }[] = [
+  {
+    title: "A home for lapsed language learners",
+    note: "For people who got a language to a high level at school and then had nowhere to take it. Resources, maybe some gamification, notes and community. AI makes it easy to ask why bother, but the mental, personal and social upside is huge.",
+  },
+  {
+    title: "A workout app that actually works for me",
+    note: "A personal iOS project, not another AI fitness app. Reps in reserve, machine setup notes, programs I can rejig mid-week, and balancing lifting with BJJ. No paywall, no ads.",
+  },
+];
+
 // Shown first under Qualifications with the green dot. Set to null when done.
 export const STATUS = {
   name: "Google Cloud Professional Agentic Architect",

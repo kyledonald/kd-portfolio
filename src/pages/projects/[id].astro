@@ -25,9 +25,14 @@ const { title, summary, year, href, repo, repoNote, tags, cover, coverAlt } = en
       {repoNote && <span class="text-ink">{repoNote}</span>}
       {tags.map((t) => <span>#{t}</span>)}
     </p>
-    {cover && (
-      <Image src={cover} alt={coverAlt ?? ""} widths={[640, 1280]} sizes="(min-width: 40rem) 40rem, 100vw" class="mt-10 rounded border border-rule" />
-    )}
     <div class="prose mt-10"><Content /></div>
+    {cover && (
+      <figure class="reveal mt-12">
+        <a href={cover.src} aria-label="Open full-size screenshot">
+          <Image src={cover} alt={coverAlt ?? ""} widths={[640, 1280, 1920]} sizes="(min-width: 40rem) 40rem, 100vw" class="rounded-md border border-rule shadow-[0_12px_40px_-12px_rgb(0_0_0/0.25)]" />
+        </a>
+        <figcaption class="label mt-3">tap to view full size</figcaption>
+      </figure>
+    )}
   </article>
 </Base>

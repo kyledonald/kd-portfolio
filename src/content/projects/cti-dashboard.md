@@ -3,6 +3,8 @@ title: Cyber Threat Intelligence dashboard for SMEs
 summary: My dissertation. A dashboard that helps small businesses triage CVEs, data leaks and other threats, RAG-rate and prioritise them, and get AI summaries, without needing their own security team.
 year: 2025
 repoNote: source private (archived)
+cover: ../../assets/projects/cti-dashboard.png
+coverAlt: The CTI Dashboard's My Software page, flagging a critical WordPress plugin CVE against the organisation's software inventory.
 tags: [dissertation, security, ai, gcp, firebase]
 ---
 
