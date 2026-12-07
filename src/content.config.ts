@@ -11,13 +11,14 @@ const projects = defineCollection({
       title: z.string(),
       summary: z.string(),
       year: z.number(),
-      href: z.string().url().optional(),
-      repo: z.string().url().optional(),
+      href: z.url().optional(),
+      repo: z.url().optional(),
       tags: z.array(z.string()).default([]),
       cover: image().optional(),
       coverAlt: z.string().optional(),
       draft: z.boolean().default(false),
-    }),
+    })
+    .refine((d) => !d.cover || d.coverAlt, { message: "coverAlt is required when cover is set" }),
 });
 
 const writing = defineCollection({
@@ -36,7 +37,7 @@ const certs = defineCollection({
     name: z.string(),
     issuer: z.string(),
     date: z.coerce.date(),
-    url: z.string().url().optional(),
+    url: z.url().optional(),
   }),
 });
 

@@ -13,9 +13,9 @@ const { href, title, meta, note, external } = Astro.props;
   <a
     href={href}
     class="group grid grid-cols-[1fr_auto] items-baseline gap-x-4 border-t border-rule py-3.5"
-    {...external && { rel: "noopener", target: "_blank" }}
+    {...external && { rel: "noopener noreferrer", target: "_blank" }}
   >
-    <span class="group-hover:text-accent transition-colors">{title}{external && <span aria-hidden="true"> ↗</span>}</span>
+    <span class="group-hover:text-accent transition-colors">{title}{external && <><span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in new tab)</span></>}</span>
     <span class="label tabular-nums">{meta}</span>
     {note && <span class="col-span-2 text-[0.95rem] leading-snug text-muted">{note}</span>}
   </a>
