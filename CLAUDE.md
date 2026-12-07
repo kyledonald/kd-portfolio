@@ -20,7 +20,9 @@ Personal site. Lowkey, cream/ink, no CV energy.
 - < 100KB JavaScript per page (target: 0KB)
 
 ## Workflow
-- Never commit to `main`. Branch → commit → build → PR (`/pr-workflow`).
+- Small changes (copy, content, tweaks): commit and push straight to `main` after `npm run build`.
+- Bigger changes (new features, redesigns, deps): branch → PR (`/pr-workflow`).
+- Never force-push `main`.
 - Conventional commits (`feat:`, `fix:`, `chore:`, `docs:`). Small, focused PRs.
 - Iterate with `npm run dev`. CI only runs the build; PRs auto-merge when it passes.
 - Run `/perf-check` only for layout/design/font changes, not content edits.
